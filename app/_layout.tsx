@@ -1,24 +1,33 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import BottomNavigation from "@/src/auth/navigation/bottom-navigation";
+import { NavigationIndependentTree } from "@react-navigation/native";
+import * as NavigationBar from 'expo-navigation-bar';
+import React, { useEffect } from "react";
+import { Platform, StatusBar, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+export default function Layout() {
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    if (Platform.OS === 'android') {
+      NavigationBar.setBackgroundColorAsync('#ffffff');
+      NavigationBar.setButtonStyleAsync('dark');
+    }
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
+      <SafeAreaProvider>
+        <StatusBar
+          translucent={false}
+          barStyle="dark-content"
+          backgroundColor="#ffffff"
+        />
+        <SafeAreaView style={{ flex: 1 }}>
+          <NavigationIndependentTree>
+            <BottomNavigation />
+          </NavigationIndependentTree>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </View>
   );
 }
